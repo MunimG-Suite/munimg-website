@@ -9,4 +9,4 @@ for final implementation decisions.
 | line_count | source_file | surface_id |
 | --- | --- | --- |
 | 25 | `munimg-website/404.html` | 404 |
-| 123 | `munimg-website/index.html` | index |
+| 139 | `munimg-website/index.html` | index |

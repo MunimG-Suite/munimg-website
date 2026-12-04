@@ -9,7 +9,7 @@ Website is light static source and should not be mixed with ERP business logic.
 | Role | Count |
 | --- | --- |
 | asset_or_unknown | 6 |
-| binary_excluded | 7 |
+| binary_excluded | 11 |
 | human_doc_secondary | 5 |
 | source | 22 |
 
