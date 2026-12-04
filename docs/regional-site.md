@@ -55,8 +55,9 @@ test. That test remains open. The page does not name the other apps.
   phone digits and the `+91` country code has no highlight. The home page shows
   the number in plain white on navy. The telephone and WhatsApp targets remain
   `+919225252566`.
-- The root homepage keeps its existing product and download content. Only
-  its Regional link label changes to `Vikri`.
+- Since 03-12-2026 the root homepage is the MunimG Solutions home page, and
+  the MunimG ERP downloads live at `/erp/`. See `solutions-site.md`. Before
+  that, the root homepage was the ERP download page with a `Vikri` link.
 - The Vikri top navigation contains `Plans` and `Support`. There is no top
   `Downloads` link.
 

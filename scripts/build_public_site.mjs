@@ -3,7 +3,7 @@ import path from 'node:path';
 import {fileURLToPath} from 'node:url';
 
 const projectRoot=fileURLToPath(new URL('../',import.meta.url));
-const directories=['astrology','driving-school','downloads','regional','vikri','.well-known'];
+const directories=['assets','erp','danta','seva-diary','ud','astrology','driving-school','downloads','regional','vikri','.well-known'];
 const rootFiles=['index.html','404.html','_redirects','_headers','robots.txt','sitemap.xml'];
 const privateExtensions=new Set(['.md','.py','.mjs','.map']);
 const maximumFileSize=25*1024*1024;

@@ -1,292 +1,123 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>MunimG ERP | Smart Accounting for Indian Business</title>
-    <meta name="description"
-        content="Download MunimG ERP - The simple, secure, and offline-first Billing & Accounting software for Indian SMEs.">
-
-    <!-- Open Graph / Facebook -->
+    <meta name="theme-color" content="#13235a">
+    <title>MunimG Solutions | Powerful apps. Easy to use.</title>
+    <meta name="description" content="MunimG Solutions makes powerful, easy-to-use apps for shops, clinics, public leaders and families in India: MunimG ERP, Vikri, Danta, Seva Diary and UD.">
+    <link rel="canonical" href="https://munimg.net/">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://munimg.net/">
-    <meta property="og:title" content="MunimG ERP - Download Now">
-    <meta property="og:description" content="Smart Accounting, Billing & Inventory for Indian Business.">
-
-    <!-- Google Fonts: Inter -->
+    <meta property="og:title" content="MunimG Solutions | Powerful apps. Easy to use.">
+    <meta property="og:description" content="Apps for shops, clinics, public leaders and families in India: MunimG ERP, Vikri, Danta, Seva Diary and UD.">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
-
-    <style>
-        :root {
-            --primary: #009688;
-            /* Crystal Teal */
-            --primary-dark: #00796B;
-            --text-main: #1D1D1F;
-            --text-sub: #6E6E73;
-            --bg-light: #F5F7FA;
-            --white: #FFFFFF;
-        }
-
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        body {
-            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-            background-color: var(--bg-light);
-            color: var(--text-main);
-            line-height: 1.5;
-            display: flex;
-            flex-direction: column;
-            min-height: 100vh;
-            overflow-x: hidden;
-        }
-
-        /* Background Decoration */
-        .bg-shape {
-            position: absolute;
-            top: -20%;
-            right: -10%;
-            width: 60vw;
-            height: 60vw;
-            background: radial-gradient(circle, rgba(0, 150, 136, 0.1) 0%, rgba(255, 255, 255, 0) 70%);
-            z-index: -1;
-            pointer-events: none;
-        }
-
-        /* Header */
-        header {
-            padding: 2rem 5%;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 1rem;
-        }
-
-        .logo {
-            font-weight: 800;
-            font-size: 1.5rem;
-            color: var(--primary);
-            letter-spacing: -0.5px;
-            text-decoration: none;
-            display: flex;
-            align-items: center;
-            gap: 10px;
-        }
-
-        .product-link {
-            color: var(--text-main);
-            font-weight: 600;
-            text-decoration: none;
-            padding: 0.65rem 1rem;
-            border: 1px solid rgba(0, 150, 136, 0.25);
-            border-radius: 999px;
-            background: rgba(255, 255, 255, 0.75);
-        }
-
-        .product-link:hover,
-        .product-link:focus-visible {
-            color: var(--primary-dark);
-            border-color: var(--primary);
-        }
-
-        /* Main Content */
-        main {
-            flex: 1;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            align-items: center;
-            text-align: center;
-            padding: 2rem;
-            animation: fadeIn 0.8s ease-out;
-        }
-
-        h1 {
-            font-size: 3.5rem;
-            font-weight: 800;
-            letter-spacing: -1px;
-            margin-bottom: 1rem;
-            background: -webkit-linear-gradient(45deg, var(--text-main), var(--primary));
-            background: linear-gradient(45deg, var(--text-main), var(--primary));
-            -webkit-background-clip: text;
-            background-clip: text;
-            -webkit-text-fill-color: transparent;
-        }
-
-        p.subtitle {
-            font-size: 1.25rem;
-            color: var(--text-sub);
-            max-width: 600px;
-            margin-bottom: 3rem;
-            font-weight: 300;
-        }
-
-        /* Download Button */
-        .download-btn {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            background-color: var(--primary);
-            color: var(--white);
-            font-size: 1.1rem;
-            font-weight: 600;
-            padding: 1rem 2.5rem;
-            border-radius: 50px;
-            text-decoration: none;
-            transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
-            box-shadow: 0 10px 20px rgba(0, 150, 136, 0.2);
-            border: 1px solid transparent;
-        }
-
-        .download-btn:hover {
-            background-color: var(--primary-dark);
-            transform: translateY(-2px);
-            box-shadow: 0 15px 30px rgba(0, 150, 136, 0.3);
-        }
-
-        .download-btn svg {
-            margin-right: 10px;
-            fill: currentColor;
-        }
-
-        .meta-info {
-            margin-top: 1rem;
-            font-size: 0.85rem;
-            color: var(--text-sub);
-            opacity: 0.8;
-            display: flex;
-            align-items: center;
-            gap: 0.5rem;
-        }
-
-        .meta-info .separator {
-            opacity: 0.5;
-        }
-
-        .download-buttons {
-            display: flex;
-            gap: 1rem;
-            flex-wrap: wrap;
-            justify-content: center;
-        }
-
-        .download-btn-android {
-            background-color: #3DDC84;
-        }
-
-        .download-btn-android:hover {
-            background-color: #2ECC71;
-            box-shadow: 0 15px 30px rgba(61, 220, 132, 0.3);
-        }
-        /* Footer */
-        footer {
-            padding: 2rem;
-            text-align: center;
-            font-size: 0.9rem;
-            color: var(--text-sub);
-        }
-
-        /* Animations */
-        @keyframes fadeIn {
-            from {
-                opacity: 0;
-                transform: translateY(20px);
-            }
-
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
-
-        /* Mobile Responsiveness */
-        @media (max-width: 768px) {
-            h1 {
-                font-size: 2.5rem;
-            }
-
-            p.subtitle {
-                font-size: 1.1rem;
-            }
-        }
-    </style>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Newsreader:opsz,wght@6..72,400..600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/assets/site.css?v=2c954a781d9a">
 </head>
+<body id="top" class="home">
+    <a class="skip" href="#main">Skip to content</a>
 
-<body>
-
-    <div class="bg-shape"></div>
-
-    <header>
-        <a href="/" class="logo">
-            <!-- Simple SVG Logo Icon -->
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <path d="M3 3V21H21" stroke="#009688" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
-                <path d="M18 9L13 14L10 11L7 14" stroke="#009688" stroke-width="3" stroke-linecap="round"
-                    stroke-linejoin="round" />
-            </svg>
-            MunimG
-        </a>
-        <a href="/vikri/" class="product-link">Vikri</a>
+    <header class="wrap top">
+        <a class="mark" href="#top" aria-label="MunimG Solutions home"><b>Munim<i>G</i></b> Solutions</a>
+        <nav class="nav" aria-label="Main navigation">
+            <a class="wide" href="#products">Products</a>
+            <a href="#contact">Contact</a>
+        </nav>
     </header>
 
-    <main>
-        <h1>MunimG ERP</h1>
-        <p class="subtitle">
-            The elegant, secure, and offline-first ERP solution designed for Indian SMEs.
-            Billing, Accounting, and Inventory made effortless.
-        </p>
+    <main id="main">
+        <div class="wrap intro">
+            <section class="hero" aria-labelledby="hero-title">
+                <h1 id="hero-title">Powerful apps.<br>Easy to use.</h1>
+                <p class="lead">Made for shops, clinics, public leaders and families in India.</p>
+            </section>
 
-        <!-- Download buttons -->
-        <div class="download-buttons">
-            <a href="https://github.com/MunimG-Suite/MunimG-Releases/releases/download/v1.4.4/MunimG.ERP-1.4.4.msi"
-                class="download-btn"
-                download
-                onclick="startDownload(this.href); return false;">
-                <svg width="20" height="20" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-                    <path
-                        d="M0 3.5L9.9 2.1V11.5H0V3.5ZM11 2L24 0V11.5H11V2ZM0 12.5H9.9V21.9L0 20.5V12.5ZM11 12.5H24V24L11 22V12.5Z" />
-                </svg>
-                Windows
-            </a>
-            <a href="https://github.com/MunimG-Suite/MunimG-Releases/releases/download/v1.2.1%2B22/MunimG.ERP-1.2.1.apk"
-                class="download-btn download-btn-android"
-                download
-                onclick="startDownload(this.href); return false;">
-                <svg width="20" height="20" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-                    <path
-                        d="M17.6 9.48l1.84-3.18c.16-.31.04-.69-.26-.85-.29-.15-.65-.06-.83.22l-1.88 3.24a11.463 11.463 0 00-8.94 0L5.65 5.67c-.19-.29-.58-.38-.87-.2-.28.18-.37.54-.22.83L6.4 9.48A10.78 10.78 0 003 18h18a10.78 10.78 0 00-3.4-8.52zM7 15.25a1.25 1.25 0 110-2.5 1.25 1.25 0 010 2.5zm10 0a1.25 1.25 0 110-2.5 1.25 1.25 0 010 2.5z" />
-                </svg>
-                Android
-            </a>
-        </div>
-
-        <div class="meta-info">
-            <span>Windows v1.4.4 (64-bit)</span>
-            <span class="separator">&bull;</span>
-            <span>Android v1.2.1</span>
+            <section class="products" id="products" aria-labelledby="products-title">
+                <h2 class="label" id="products-title">Our products</h2>
+                <ul class="ledger">
+                    <li>
+                        <a class="row" href="/erp/">
+                            <span class="tile tile-erp"><img src="/assets/icons/erp.png" alt="" width="869" height="502"></span>
+                            <span class="name">MunimG ERP</span>
+                            <span class="line">Billing, stock and accounts for your business, in one app.</span>
+                            <span class="runs">Windows, Android</span>
+                            <span class="status live">Available</span>
+                            <svg class="go" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5"/></svg>
+                        </a>
+                    </li>
+                    <li>
+                        <a class="row" href="/vikri/">
+                            <span class="tile"><img src="/assets/icons/vikri.png" alt="" width="192" height="192"></span>
+                            <span class="name">Vikri</span>
+                            <span class="line">Fewer clicks, faster bills. For small, non&#8209;GST businesses.</span>
+                            <span class="runs">Android, Windows</span>
+                            <span class="status">Coming soon</span>
+                            <svg class="go" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5"/></svg>
+                        </a>
+                    </li>
+                    <li>
+                        <a class="row" href="/danta/">
+                            <span class="tile"><img src="/assets/icons/danta.png" alt="" width="192" height="192"></span>
+                            <span class="name">Danta</span>
+                            <span class="line">Patients, prescriptions, bills and dues for your dental clinic.</span>
+                            <span class="runs">Android, Windows</span>
+                            <span class="status">Coming soon</span>
+                            <svg class="go" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5"/></svg>
+                        </a>
+                    </li>
+                    <li>
+                        <a class="row" href="/seva-diary/">
+                            <span class="tile"><img src="/assets/icons/seva-diary.png" alt="" width="192" height="192"></span>
+                            <span class="name">Seva Diary</span>
+                            <span class="line">People, work, visits and details for a public leader, in one app.</span>
+                            <span class="runs">Android</span>
+                            <span class="status">Coming soon</span>
+                            <svg class="go" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5"/></svg>
+                        </a>
+                    </li>
+                    <li>
+                        <a class="row" href="/ud/">
+                            <span class="tile"><img src="/assets/icons/ud.png" alt="" width="192" height="192"></span>
+                            <span class="name">UD <small>Uttar Dayitva</small></span>
+                            <span class="line">Everything you own, written down for your family.</span>
+                            <span class="runs">Android</span>
+                            <span class="status">Coming soon</span>
+                            <svg class="go" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5"/></svg>
+                        </a>
+                    </li>
+                </ul>
+            </section>
         </div>
     </main>
 
-    <footer>
-        &copy; 2026 MunimG Solutions. All rights reserved.
-    </footer>
-
-    <script>
-        function startDownload(url) {
-            const iframe = document.createElement('iframe');
-            iframe.style.display = 'none';
-            iframe.src = url;
-            document.body.appendChild(iframe);
-            setTimeout(() => iframe.remove(), 60000);
-        }
-    </script>
-
+    <section class="contact" id="contact" aria-labelledby="contact-title">
+        <div class="wrap contact-grid">
+            <div class="contact-copy">
+                <h2 id="contact-title">Talk to us.</h2>
+                <p>Ask about any of our apps on WhatsApp or by phone.</p>
+            </div>
+            <div class="reach">
+                <a class="button" href="https://wa.me/919225252566?text=Hello%2C%20I%20would%20like%20to%20know%20about%20your%20apps.">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-12.3 7.4L3 21l2.1-5.7A8.4 8.4 0 1 1 21 11.5z"/></svg>
+                    Ask us on WhatsApp
+                </a>
+                <a class="phone" href="tel:+919225252566">+91 92 25 25 25 66</a>
+            </div>
+        </div>
+        <div class="wrap">
+            <footer class="foot">
+                <span>&copy; 2026 MunimG Solutions</span>
+                <ul aria-label="Products">
+                    <li><a href="/erp/">MunimG ERP</a></li>
+                    <li><a href="/vikri/">Vikri</a></li>
+                    <li><a href="/danta/">Danta</a></li>
+                    <li><a href="/seva-diary/">Seva Diary</a></li>
+                    <li><a href="/ud/">UD</a></li>
+                </ul>
+            </footer>
+        </div>
+    </section>
 </body>
-
 </html>
