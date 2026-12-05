@@ -76,7 +76,7 @@ same as on the pages of 03-12-2026.
 These lines were written from project notes and source, not from a test of the
 released apps. Confirm them before a release that depends on them.
 
-- MunimG ERP (Windows 1.4.4, Android 1.2.1): profit can be seen at any time;
+- MunimG ERP (Windows 1.4.4, Android 1.0.0): profit can be seen at any time;
   GST reports open in about one click; salary is worked out from attendance;
   the app shows whom you have to pay as well as who owes you.
 - Danta: the labels `Android` and `Windows`. The Danta store notes also say
@@ -171,7 +171,7 @@ strong it looks.
 Only `/erp/` has download links. They point at the release files on GitHub:
 
 - Windows: `MunimG.ERP-1.4.4.msi` (shown as `Version 1.4.4 · 64-bit`)
-- Android: `MunimG.ERP-1.2.1.apk` (shown as `Version 1.2.1 · APK file`)
+- Android: `MunimG-ERP-1.0.0.apk` (shown as `Version 1.0.0 · APK file`)
 
 For a new ERP release, change the two links and the two version lines in
 `erp/index.html`, and the `DOWNLOADS` list in `tests/test_solutions_site.py`.
