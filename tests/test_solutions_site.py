@@ -15,7 +15,7 @@ ERP = ROOT / "erp/index.html"
 COMING_SOON = (ROOT / "danta/index.html", ROOT / "seva-diary/index.html", ROOT / "ud/index.html")
 PAGES = (HOME, ERP) + COMING_SOON
 ADDRESSES = ("/", "/erp/", "/danta/", "/seva-diary/", "/ud/")
-PRODUCT_LINKS = ["/erp/", "/vikri/", "/danta/", "/seva-diary/", "/ud/"]
+PRODUCT_LINKS = ["/danta/", "/vikri/", "/erp/", "/seva-diary/", "/ud/"]
 PHONE = "+919225252566"
 DOWNLOADS = {
     "https://github.com/MunimG-Suite/MunimG-Releases/releases/download/v1.4.4/MunimG.ERP-1.4.4.msi",

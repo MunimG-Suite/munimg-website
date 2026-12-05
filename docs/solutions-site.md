@@ -28,8 +28,8 @@ approves the look. It is not permission to publish. The plain look of
 | `/vikri/` | Vikri, unchanged | `vikri/index.html` |
 
 Before this change `/` was the MunimG ERP download page. The downloads now
-live at `/erp/`. MunimG ERP is the first row on the home page and is the only
-product marked `Available`.
+live at `/erp/`. The home page lists Danta, Vikri, MunimG ERP, Seva Diary and UD in that
+order. MunimG ERP is the only product marked `Available`.
 
 The Astrology and Driving School pages, the Vikri pages, the old `/regional/`
 addresses and the download redirects in `_redirects` are unchanged. They are
