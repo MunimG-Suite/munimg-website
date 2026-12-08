@@ -29,7 +29,7 @@ approves the look. It is not permission to publish. The plain look of
 
 Before this change `/` was the MunimG ERP download page. The downloads now
 live at `/erp/`. The home page lists Danta, Vikri, MunimG ERP, Seva Diary and UD in that
-order. MunimG ERP is the only product marked `Available`.
+order. Vikri and MunimG ERP are marked `Available`. The Vikri page links directly to its Android APK and Windows installer.
 
 The Astrology and Driving School pages, the Vikri pages, the old `/regional/`
 addresses and the download redirects in `_redirects` are unchanged. They are
@@ -204,8 +204,7 @@ python -m unittest discover -s tests -v
 `tests/test_solutions_site.py` covers the stylesheet version, one heading and
 one main area per page, each page's own canonical address, local links and
 files (also the colour fades the drawings point at), the contact number, the
-order of the five products, the two links in the top bar, downloads only on
-the ERP page, the `Coming soon` labels (the same platforms as on the home
+order of the five products, the two links in the top bar, the ERP and Vikri download links, the `Coming soon` labels (the same platforms as on the home
 page), a photo for each page, photos and pictures only from this site
 (Google Fonts is the only other website a page loads from), no script or
 form, no draft words, and the build script's folder list.

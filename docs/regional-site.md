@@ -68,10 +68,11 @@ The page layout alone does not establish Google Play approval.
 
 ## Downloads and legal pages
 
-The approved design replaces the two disabled download buttons with one line:
-`Coming soon on Android and Windows`. The main action is a WhatsApp link. No
-APK, installer or store URL is invented. Add real download links when each
-release is approved.
+The public `/vikri/` page offers two downloads for Vikri 0.1.0 build 1.
+The Android button opens the signed APK. The Windows button opens the unsigned
+x64 installer. Both links use the public Vikri release on GitHub. Customers can
+download the files without a GitHub account. The old `/regional/` address
+redirects to `/vikri/`.
 
 Privacy, terms and refund links are omitted because no approved public pages
 are available in this repository. The Regional app's legal publication gate

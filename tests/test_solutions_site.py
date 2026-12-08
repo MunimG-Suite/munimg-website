@@ -155,8 +155,10 @@ class SolutionsSiteTest(unittest.TestCase):
                 if "row" in (attrs.get("class") or "").split()]
         self.assertEqual(rows, PRODUCT_LINKS)
         text = " ".join(page.text)
-        self.assertEqual(text.count("Available"), 1)
-        self.assertEqual(text.count("Coming soon"), 4)
+        self.assertEqual(text.count("Available"), 2)
+        self.assertEqual(text.count("Coming soon"), 3)
+        vikri = next(row for row in page.elements("a") if row.get("href") == "/vikri/" and "row" in classes(row))
+        self.assertIn("Available", page.text_of(vikri))
 
     def test_every_page_links_to_every_product(self):
         for path in PAGES:
@@ -173,7 +175,18 @@ class SolutionsSiteTest(unittest.TestCase):
                 expected = [("wide", "#contact", "Contact"), ("pill", "/#products", "All products")]
             self.assertEqual(nav, expected, str(path))
 
-    def test_only_the_erp_page_offers_downloads(self):
+    def test_vikri_buttons_download_the_correct_build(self):
+        page = Page(ROOT / "vikri/index.html")
+        base = "https://github.com/MunimG-Suite/MunimG-Releases/releases/download/vikri-v0.1.0-build1/"
+        buttons = [(page.text_of(link), link["href"]) for link in page.elements("a")
+                   if re.search(INSTALLER, link["href"])]
+        self.assertCountEqual(buttons, [
+            ("Download for Android", base + "Vikri-0.1.0-1.apk"),
+            ("Download for Windows", base + "Vikri_Setup_0.1.0_1.exe"),
+        ])
+        self.assertNotIn("Coming soon on Android and Windows", " ".join(page.text))
+
+    def test_erp_downloads_and_coming_soon_pages(self):
         erp_links = Page(ERP).links()
         self.assertEqual({href for href in erp_links if re.search(INSTALLER, href)}, DOWNLOADS)
         for path in (HOME,) + COMING_SOON:
