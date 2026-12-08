@@ -177,12 +177,12 @@ class SolutionsSiteTest(unittest.TestCase):
 
     def test_vikri_buttons_download_the_correct_build(self):
         page = Page(ROOT / "vikri/index.html")
-        base = "https://github.com/MunimG-Suite/MunimG-Releases/releases/download/vikri-v0.1.0-build1/"
+        base = "https://auezdqvjpeohlaxzulxj.supabase.co/functions/v1/app-releases/download/"
         buttons = [(page.text_of(link), link["href"]) for link in page.elements("a")
-                   if re.search(INSTALLER, link["href"])]
+                   if page.text_of(link) in ("Download for Android", "Download for Windows")]
         self.assertCountEqual(buttons, [
-            ("Download for Android", base + "Vikri-0.1.0-1.apk"),
-            ("Download for Windows", base + "Vikri_Setup_0.1.0_1.exe"),
+            ("Download for Android", base + "android"),
+            ("Download for Windows", base + "windows"),
         ])
         self.assertNotIn("Coming soon on Android and Windows", " ".join(page.text))
 

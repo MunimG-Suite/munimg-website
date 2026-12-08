@@ -29,7 +29,7 @@ approves the look. It is not permission to publish. The plain look of
 
 Before this change `/` was the MunimG ERP download page. The downloads now
 live at `/erp/`. The home page lists Danta, Vikri, MunimG ERP, Seva Diary and UD in that
-order. Vikri and MunimG ERP are marked `Available`. The Vikri page links directly to its Android APK and Windows installer.
+order. Vikri and MunimG ERP are marked `Available`. The two Vikri buttons open public download routes. Each route redirects to the installer in the published notice for that platform. A customer can download without signing in.
 
 The Astrology and Driving School pages, the Vikri pages, the old `/regional/`
 addresses and the download redirects in `_redirects` are unchanged. They are
