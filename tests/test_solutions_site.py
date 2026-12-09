@@ -18,8 +18,8 @@ ADDRESSES = ("/", "/erp/", "/danta/", "/seva-diary/", "/ud/")
 PRODUCT_LINKS = ["/danta/", "/vikri/", "/erp/", "/seva-diary/", "/ud/"]
 PHONE = "+919225252566"
 DOWNLOADS = {
-    "https://github.com/MunimG-Suite/MunimG-Releases/releases/download/v1.4.4/MunimG.ERP-1.4.4.msi",
-    "https://github.com/MunimG-Suite/MunimG-Releases/releases/download/android-v1.0.0/MunimG-ERP-1.0.0.apk",
+    "https://github.com/MunimG-Suite/MunimG-Releases/releases/download/v1.4.7/MunimG.ERP-1.4.7.msi",
+    "https://github.com/MunimG-Suite/MunimG-Releases/releases/download/android-v1.0.0-build1/MunimG-ERP-1.0.0-build1.apk",
 }
 INSTALLER = r"(?i)\.(apk|aab|msi|exe)(?:\?|$)|play\.google\.com"
 # The only other websites a page may load from: Google Fonts.
