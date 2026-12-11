@@ -18,7 +18,7 @@ ADDRESSES = ("/", "/erp/", "/danta/", "/seva-diary/", "/ud/")
 PRODUCT_LINKS = ["/danta/", "/vikri/", "/erp/", "/seva-diary/", "/ud/"]
 PHONE = "+919225252566"
 DOWNLOADS = {
-    "https://github.com/MunimG-Suite/MunimG-Releases/releases/download/v1.4.8/MunimG.ERP-1.4.8.msi",
+    "https://github.com/MunimG-Suite/MunimG-Releases/releases/download/v1.4.9/MunimG.ERP-1.4.9.msi",
     "https://github.com/MunimG-Suite/MunimG-Releases/releases/download/android-v1.0.0-build1/MunimG-ERP-1.0.0-build1.apk",
 }
 INSTALLER = r"(?i)\.(apk|aab|msi|exe)(?:\?|$)|play\.google\.com"
