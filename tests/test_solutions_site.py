@@ -18,8 +18,8 @@ ADDRESSES = ("/", "/erp/", "/danta/", "/seva-diary/", "/ud/")
 PRODUCT_LINKS = ["/danta/", "/vikri/", "/erp/", "/seva-diary/", "/ud/"]
 PHONE = "+919225252566"
 DOWNLOADS = {
-    "https://github.com/MunimG-Suite/MunimG-Releases/releases/download/v1.4.9/MunimG.ERP-1.4.9.msi",
-    "https://github.com/MunimG-Suite/MunimG-Releases/releases/download/android-v1.0.0-build1/MunimG-ERP-1.0.0-build1.apk",
+    "https://github.com/MunimG-Suite/MunimG-Releases/releases/download/v1.5.0/MunimG.ERP-1.5.0.msi",
+    "https://github.com/MunimG-Suite/MunimG-Releases/releases/download/android-v1.0.0-build2/MunimG-ERP-1.0.0-build2.apk",
 }
 INSTALLER = r"(?i)\.(apk|aab|msi|exe)(?:\?|$)|play\.google\.com"
 # The only other websites a page may load from: Google Fonts.
@@ -188,6 +188,9 @@ class SolutionsSiteTest(unittest.TestCase):
 
     def test_erp_downloads_and_coming_soon_pages(self):
         erp_links = Page(ERP).links()
+        text = " ".join(Page(ERP).text)
+        self.assertIn("Version 1.5.0", text)
+        self.assertIn("Version 1.0.0 \u00b7 Build 2", text)
         self.assertEqual({href for href in erp_links if re.search(INSTALLER, href)}, DOWNLOADS)
         for path in (HOME,) + COMING_SOON:
             for href in Page(path).links():
