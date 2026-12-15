@@ -1,6 +1,6 @@
 # MunimG Website
 
-Generated at: `2026-12-08T08:02:14+00:00`
+Generated at: `2026-12-15T08:03:47+00:00`
 
 Source root: `munimg-website`
 
@@ -27,16 +27,16 @@ Small public website source.
 | --- | --- | --- |
 | `munimg-website/assets/site.css` | 357 | source |
 | `munimg-website/regional/styles.css` | 296 | source |
+| `munimg-website/tests/test_solutions_site.py` | 277 | source |
 | `munimg-website/vikri/index.html` | 271 | source |
-| `munimg-website/tests/test_solutions_site.py` | 270 | source |
 | `munimg-website/regional/index.html` | 267 | source |
 | `munimg-website/vikri/privacy/index.html` | 228 | source |
 | `munimg-website/driving-school/index.html` | 224 | source |
 | `munimg-website/astrology/index.html` | 211 | source |
 | `munimg-website/vikri/terms/index.html` | 160 | source |
-| `munimg-website/erp/index.html` | 152 | source |
 | `munimg-website/tests/test_regional_site.py` | 143 | source |
 | `munimg-website/index.html` | 139 | source |
+| `munimg-website/erp/index.html` | 139 | source |
 | `munimg-website/ud/index.html` | 129 | source |
 | `munimg-website/danta/index.html` | 128 | source |
 | `munimg-website/seva-diary/index.html` | 124 | source |

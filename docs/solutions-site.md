@@ -21,7 +21,7 @@ approves the look. It is not permission to publish. The plain look of
 | Address | Page | File |
 | --- | --- | --- |
 | `/` | MunimG Solutions home page, with the five products | `index.html` |
-| `/erp/` | MunimG ERP, with the Windows and Android downloads | `erp/index.html` |
+| `/erp/` | MunimG ERP, with the Windows download | `erp/index.html` |
 | `/danta/` | Danta, coming soon | `danta/index.html` |
 | `/seva-diary/` | Seva Diary, coming soon | `seva-diary/index.html` |
 | `/ud/` | UD (Uttar Dayitva), coming soon | `ud/index.html` |
@@ -168,13 +168,13 @@ strong it looks.
 
 ## Downloads
 
-Only `/erp/` has download links. They point at the release files on GitHub:
+The ERP page links to the Windows installer `MunimG.ERP-1.5.0.msi` on GitHub.
+It shows `Version 1.5.0 · 64-bit`. The home page lists Windows for ERP.
+The old ERP Android downloads were withdrawn on 15 December 2026.
 
-- Windows: `MunimG.ERP-1.4.4.msi` (shown as `Version 1.4.4 · 64-bit`)
-- Android: `MunimG-ERP-1.0.0.apk` (shown as `Version 1.0.0 · APK file`)
-
-For a new ERP release, change the two links and the two version lines in
-`erp/index.html`, and the `DOWNLOADS` list in `tests/test_solutions_site.py`.
+When a new Android release is approved, update the ERP platform list on the
+home page, the download and installation steps in `erp/index.html`, and the
+download checks in `tests/test_solutions_site.py`.
 
 The pages for Danta, Seva Diary and UD have no download link. They show
 `Coming soon` and one WhatsApp button. Add a real link only when a release is
