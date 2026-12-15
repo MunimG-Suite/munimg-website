@@ -21,7 +21,7 @@ approves the look. It is not permission to publish. The plain look of
 | Address | Page | File |
 | --- | --- | --- |
 | `/` | MunimG Solutions home page, with the five products | `index.html` |
-| `/erp/` | MunimG ERP, with the Windows download | `erp/index.html` |
+| `/erp/` | MunimG ERP, with the Windows and Android downloads | `erp/index.html` |
 | `/danta/` | Danta, coming soon | `danta/index.html` |
 | `/seva-diary/` | Seva Diary, coming soon | `seva-diary/index.html` |
 | `/ud/` | UD (Uttar Dayitva), coming soon | `ud/index.html` |
@@ -168,13 +168,18 @@ strong it looks.
 
 ## Downloads
 
-The home page lists Windows for ERP. The ERP page offers the Windows 1.5.0
-installer from GitHub (MunimG.ERP-1.5.0.msi).
+The home page lists Windows and Android for ERP. The ERP page offers both
+downloads from MunimG-Suite/MunimG-Releases on GitHub.
 
-Android downloads are temporarily paused on the website. Keep the Android
-release on GitHub separate from the website while the pause is in effect.
-When resuming downloads, check the signed APK and its supported devices,
-then update the home page, ERP installation steps and download tests.
+- Windows 1.5.0 uses `MunimG.ERP-1.5.0.msi` from `v1.5.0`.
+- Android 1.0.0 build 1 uses `MunimG-ERP-1.0.0-build1-arm64-v8a.apk` from
+  `android-direct-v1.0.0-build1`. This APK requires a 64-bit Android system on an ARM64 device.
+  It verifies signed update notices.
+  The earlier Android downloads were withdrawn on 15 December 2026.
+
+When a new release is approved, check its GitHub download against the signed
+installer, then update `erp/index.html` and `tests/test_solutions_site.py`.
+Keep the Android version and build number visible together.
 
 The pages for Danta, Seva Diary and UD have no download link. They show
 `Coming soon` and one WhatsApp button. Add a real link only when a release is
