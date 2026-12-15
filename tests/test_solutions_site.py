@@ -19,6 +19,7 @@ PRODUCT_LINKS = ["/danta/", "/vikri/", "/erp/", "/seva-diary/", "/ud/"]
 PHONE = "+919225252566"
 DOWNLOADS = {
     "https://github.com/MunimG-Suite/MunimG-Releases/releases/download/v1.5.0/MunimG.ERP-1.5.0.msi",
+    "https://github.com/MunimG-Suite/MunimG-Releases/releases/download/android-direct-v1.0.0-build1/MunimG-ERP-1.0.0-build1.apk",
 }
 INSTALLER = r"(?i)\.(apk|aab|msi|exe)(?:\?|$)|play\.google\.com"
 # The only other websites a page may load from: Google Fonts.
@@ -190,11 +191,14 @@ class SolutionsSiteTest(unittest.TestCase):
         text = " ".join(Page(ERP).text)
         self.assertIn("Version 1.5.0", text)
         self.assertIn("Download for Windows", text)
-        self.assertNotIn("Android", text)
+        self.assertIn("Download for Android", text)
+        self.assertIn("Version 1.0.0 \u00b7 Build 1 \u00b7 APK", text)
+        self.assertIn("On an Android phone", text)
+        self.assertEqual(len([url for url in erp_links if url.endswith(".apk")]), 1)
         home = Page(HOME)
         row = next(a for a in home.elements("a") if a.get("href") == "/erp/" and "row" in classes(a))
         self.assertIn("Windows", home.text_of(row))
-        self.assertNotIn("Android", home.text_of(row))
+        self.assertIn("Android", home.text_of(row))
         self.assertEqual({href for href in erp_links if re.search(INSTALLER, href)}, DOWNLOADS)
         for path in (HOME,) + COMING_SOON:
             for href in Page(path).links():
