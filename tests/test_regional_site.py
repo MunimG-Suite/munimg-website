@@ -10,7 +10,7 @@ import xml.etree.ElementTree as ET
 
 
 ROOT = Path(__file__).resolve().parents[1]
-PAGES = (ROOT / "regional/index.html", ROOT / "regional/support/index.html")
+PAGES = (ROOT / "vikri/index.html", ROOT / "regional/support/index.html", ROOT / "vikri/support/index.html")
 PHONE = "+919225252566"
 
 
@@ -45,12 +45,13 @@ class Page(HTMLParser):
 
 class RegionalSiteTest(unittest.TestCase):
     def test_stylesheet_version_matches_current_content(self):
-        stylesheet = ROOT / "regional/styles.css"
-        version = hashlib.sha256(stylesheet.read_text(encoding="utf-8").encode()).hexdigest()[:12]
         for path in PAGES:
+            href = "/vikri/home.css" if path == PAGES[0] else "/regional/styles.css"
+            stylesheet = ROOT / href.lstrip("/")
+            version = hashlib.sha256(stylesheet.read_text(encoding="utf-8").encode()).hexdigest()[:12]
             local_styles = [urlsplit(link["href"]) for link in Page(path).elements("link")
                             if link.get("rel") == "stylesheet"
-                            and urlsplit(link["href"]).path == "/regional/styles.css"]
+                            and urlsplit(link["href"]).path == href]
             self.assertEqual(len(local_styles), 1)
             self.assertEqual(parse_qs(local_styles[0].query), {"v": [version]})
 
@@ -79,28 +80,45 @@ class RegionalSiteTest(unittest.TestCase):
                 if urlsplit(href).hostname == "wa.me":
                     self.assertEqual(urlsplit(href).path, "/919225252566")
                     self.assertIn("text", parse_qs(urlsplit(href).query))
-            self.assertGreaterEqual(phone_links, 2)
+            self.assertEqual(phone_links, 1 if path == PAGES[0] else 2)
             self.assertEqual("".join(page.phone_text), "+91 92 25 25 25 66")
 
-    def test_unreleased_apps_are_announced_without_download_controls(self):
+    def test_downloads_use_the_live_release_service(self):
         page = Page(PAGES[0])
         self.assertFalse(page.elements("button"))
-        self.assertEqual(" ".join(page.text).count("Coming soon on Android and Windows"), 1)
+        downloads = [a["href"].split("/")[-1] for a in page.elements("a")
+                     if "/app-releases/download/" in a["href"]]
+        self.assertCountEqual(downloads, ["android", "windows"])
         for link in page.elements("a"):
             self.assertNotRegex(link["href"], r"(?i)\.(apk|aab|msi|exe)(?:\?|$)|play\.google\.com")
 
     def test_plans_keep_the_five_public_prices(self):
         text = " ".join(Page(PAGES[0]).text)
-        for price in ("₹0", "₹999", "₹1,999", "₹2,999", "₹3,999"):
+        for price in ("₹99 ", "₹999", "₹1,999", "₹2,999", "₹3,999"):
             self.assertIn(price, text)
 
-    def test_click_table_shows_vikri_counts_and_the_counting_rule(self):
+    def test_click_comparison_shows_counts_and_the_counting_rule(self):
         page = Page(PAGES[0])
-        text = " ".join(page.text)
-        self.assertEqual(len(page.elements("table")), 1)
-        for phrase in ("Clicks to add all 8 types", "Clicks to bill all 8 types",
-                       "Every box or button you tap is 1 click."):
-            self.assertIn(phrase, text)
+        text = " ".join(" ".join(page.text).split())
+        self.assertIn("Add all 8 types Other apps 25+ Vikri 11", text)
+        self.assertIn("Bill all 8 types Other apps 18+ Vikri 10", text)
+        self.assertIn("Each tap counts as one click. Typing is excluded.", text)
+        self.assertIn("Counts for other apps are estimates.", text)
+
+    def test_no_walkthrough_or_retired_screenshot_files(self):
+        for path in (PAGES[0], ROOT / "regional/index.html"):
+            page = Page(path)
+            self.assertFalse(page.elements("script"))
+            self.assertFalse(page.elements("dialog"))
+            self.assertTrue(all(img["src"] == "/regional/images/vikri-lockup-on-dark.svg"
+                                for img in page.elements("img")))
+            self.assertNotRegex(path.read_text(encoding="utf-8"),
+                                r"options-(?:windows|phone)|data-demo|shot-window|shot-phone|pay-head")
+        for folder in ("regional", "vikri"):
+            for name in ("options-phone.png", "options-windows.png"):
+                self.assertFalse((ROOT / folder / "images" / name).exists())
+        legacy = Page(ROOT / "regional/index.html")
+        self.assertEqual([a["href"] for a in legacy.elements("a")], ["/vikri/"])
 
     def test_local_links_assets_and_fragments_exist(self):
         for path in PAGES:
@@ -131,7 +149,7 @@ class RegionalSiteTest(unittest.TestCase):
             self.assertNotRegex(text.lower(), r"\b(?:tablet|b2b|b2c|mockup|preview|todo|fastest)\b|formerly|munimg erp regional")
 
     def test_pages_have_one_heading_and_their_own_canonical_url(self):
-        for path, suffix in zip(PAGES, ("/regional/", "/regional/support/")):
+        for path, suffix in zip(PAGES, ("/vikri/", "/regional/support/", "/vikri/support/")):
             page = Page(path)
             self.assertEqual(len(page.elements("h1")), 1)
             self.assertEqual(len(page.elements("main")), 1)

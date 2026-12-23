@@ -1,28 +1,23 @@
 # Vikri website
 
-The Regional website uses the Vikri name. The owner approved the 30-10-2026
-home page design from the mockup. Its order is: opening section, three steps
-for item options, the click table, staff, languages, plans, questions and
-support. The opening line is `Fewer clicks. Faster bills.` because it fits
-every shop; `Every size. Every colour.` was rejected for not doing so. The page
-describes billing for small, non-GST businesses. It offers Android phone and
-Windows information; it does not claim tablet availability.
+## Public page from 23-12-2026
 
-The design uses the approved Vikri logo kit from the ERP repository
-(`docs/design/brand/vikri`): navy `#10265B`, saffron `#F29B16`, and the name
-pair logo. Saffron is never small text on white, because its contrast is too
-low there. Buttons are flat with a 12 px corner. Hindi and Marathi text uses
-Noto Sans Devanagari, because Inter has no Devanagari letters.
+The product page at /vikri/ shows the Vikri name, both downloads, a click
+comparison, the five yearly prices, support and legal links. The Android
+and Windows links use the existing app release service. The WhatsApp links
+open a draft for general questions, plans or support.
 
-The two opening screens in `regional/images` are the real `Add item options`
-test images from the ERP repository, cropped by a task script. Replace them
-with device screenshots when those are available.
+Show only the click comparison as a product example. Keep app screens,
+walkthroughs, staff examples and their image files out of the public build.
+Removing an image tag alone still lets someone open the file by its address.
+Both former PNG addresses under /regional/images/ must return 404 with or
+without a version number. The old /regional/ page points to /vikri/.
 
-At 560 px and below, the home page follows the approved phone design, not the
-desktop layout. The staff card comes before the staff list, the Free and First
-phone prices sit beside the plan name, the opening section has only the WhatsApp
-action, and the help buttons have no icons. Compare any phone change with that
-design side by side. A check for overflow alone does not prove a match.
+The comparison uses the same figures on small and large screens. The Vikri
+logo is the only image file on the landing page. The T-shirts and the bars
+are drawings. Navigation and downloads work without scripts. The page uses
+/vikri/home.css with the first 12 digits of its SHA-256 hash in the address.
+Help and legal pages keep their own styles.
 
 ## Click table
 
@@ -40,58 +35,22 @@ and 8 types.
 The owner chose to publish these numbers on 30-10-2026 before a hands-on phone
 test. That test remains open. The page does not name the other apps.
 
-## Pages and contact actions
+## Links and checks
 
-- `/regional/` is the public product page. It includes plans and a WhatsApp
-  link for plan questions.
-- `/regional/support/` is the help page used by the Google Play app and by
-  Android builds whose distribution is not known. Its only external actions
-  are a support WhatsApp draft and a telephone link. The logo does not link
-  back to the sales page. It contains no plan, price, purchase or upgrade
-  content and no script or redirect to a sales page.
-- Both pages display `+91 92 25 25 25 66`. All ten phone digits use the same
-  colour and font weight. Spaces separate each pair; the number stays on one
-  line. On the support page, a soft saffron background covers only the ten
-  phone digits and the `+91` country code has no highlight. The home page shows
-  the number in plain white on navy. The telephone and WhatsApp targets remain
-  `+919225252566`.
-- Since 03-12-2026 the root homepage is the MunimG Solutions home page, and
-  the MunimG ERP downloads live at `/erp/`. See `solutions-site.md`. Before
-  that, the root homepage was the ERP download page with a `Vikri` link.
-- The Vikri top navigation contains `Plans` and `Support`. There is no top
-  `Downloads` link.
+Keep the support pages separate from sales. The phone and WhatsApp links
+use +91 92 25 25 25 66. The home page links to privacy, terms, refund and
+licence information, and help. The desktop and phone layouts use the same
+links and prices.
 
-The support boundary follows the app's existing website-link contract and
-[Google Play's payments guidance](https://support.google.com/googleplay/android-developer/answer/10281818).
-Support conversations must remain help-only when reached through the app.
-The page layout alone does not establish Google Play approval.
+Run the following from an isolated website copy on D: before publication.
 
-## Downloads and legal pages
+- `python -m unittest discover -s tests -v`
+- `node scripts/build_public_site.mjs`
+- `git diff --check`
 
-The public `/vikri/` page offers two downloads for Vikri 0.1.0 build 1.
-The Android button opens the signed APK. The Windows button opens the unsigned
-x64 installer. Both links use the public Vikri release on GitHub. Customers can
-download the files without a GitHub account. The old `/regional/` address
-redirects to `/vikri/`.
-
-Privacy, terms and refund links are omitted because no approved public pages
-are available in this repository. The Regional app's legal publication gate
-remains open. The draft legal documents are not published by this change.
-
-## Implementation and checks
-
-The pages use static HTML, one shared stylesheet and local SVG icons. Navigation,
-phone links, WhatsApp links and FAQs do not require JavaScript. No new build
-tool or runtime package is required.
-
-From the website checkout, run `python -m unittest discover -s tests -v`.
-The checks cover the help-only link boundary, the confirmed contact number,
-download placeholders, local assets and links, removed wording, and page
-headings/canonical addresses. They do not place a call or send a message.
-
-Before pushing, also run `git diff --check` and inspect the homepage and support
-page in a browser at wide and narrow widths. Keep all test output and temporary
-files in the task directory on D:.
+Check both layouts, the contact links, both download targets and the
+published folder. After deployment, request both old image paths directly.
+A working home page alone cannot prove that the images are gone.
 
 ### Check record — 30-10-2026
 
