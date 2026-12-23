@@ -117,6 +117,9 @@ class RegionalSiteTest(unittest.TestCase):
         for folder in ("regional", "vikri"):
             for name in ("options-phone.png", "options-windows.png"):
                 self.assertFalse((ROOT / folder / "images" / name).exists())
+        rules = (ROOT / "_redirects").read_text(encoding="utf-8").splitlines()
+        for name in ("options-phone.png", "options-windows.png"):
+            self.assertIn(f"/regional/images/{name} /vikri/ 301", rules)
         legacy = Page(ROOT / "regional/index.html")
         self.assertEqual([a["href"] for a in legacy.elements("a")], ["/vikri/"])
 

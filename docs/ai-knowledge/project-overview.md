@@ -1,6 +1,6 @@
 # MunimG Website
 
-Generated at: `2026-12-23T14:13:13+00:00`
+Generated at: `2026-12-23T14:18:32+00:00`
 
 Source root: `munimg-website`
 
@@ -31,7 +31,7 @@ Small public website source.
 | `munimg-website/vikri/privacy/index.html` | 228 | source |
 | `munimg-website/driving-school/index.html` | 224 | source |
 | `munimg-website/astrology/index.html` | 211 | source |
-| `munimg-website/tests/test_regional_site.py` | 161 | source |
+| `munimg-website/tests/test_regional_site.py` | 164 | source |
 | `munimg-website/vikri/home.css` | 161 | source |
 | `munimg-website/vikri/terms/index.html` | 160 | source |
 | `munimg-website/erp/index.html` | 153 | source |

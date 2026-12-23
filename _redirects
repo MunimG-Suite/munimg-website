@@ -4,6 +4,8 @@
 /downloads/driving-school/latest.apk https://github.com/MunimG-Suite/MunimG-Releases/releases/download/dsm-v1.0.2/app-release.apk 302
 
 # Vikri website pages; keep application update and release paths direct.
+/regional/images/options-phone.png /vikri/ 301
+/regional/images/options-windows.png /vikri/ 301
 /regional /vikri/ 301
 /regional/ /vikri/ 301
 /regional/index.html /vikri/ 301

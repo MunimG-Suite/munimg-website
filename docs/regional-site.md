@@ -10,8 +10,10 @@ open a draft for general questions, plans or support.
 Show only the click comparison as a product example. Keep app screens,
 walkthroughs, staff examples and their image files out of the public build.
 Removing an image tag alone still lets someone open the file by its address.
-Both former PNG addresses under /regional/images/ must return 404 with or
-without a version number. The old /regional/ page points to /vikri/.
+Both former PNG addresses under /regional/images/ point to /vikri/ with
+a permanent redirect. Test with and without the version number. The old
+/regional/ page also points to /vikri/. Removing the files alone left
+copies in the public cache on 23-12-2026.
 
 The comparison uses the same figures on small and large screens. The Vikri
 logo is the only image file on the landing page. The T-shirts and the bars
