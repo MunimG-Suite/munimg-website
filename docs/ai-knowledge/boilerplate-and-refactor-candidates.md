@@ -13,7 +13,7 @@ business-logic duplication.
 | `munimg-website/assets/site.css` | 357 | source |
 | `munimg-website/regional/styles.css` | 296 | source |
 | `munimg-website/tests/test_solutions_site.py` | 282 | source |
-| `munimg-website/vikri/index.html` | 271 | source |
+| `munimg-website/vikri/index.html` | 272 | source |
 | `munimg-website/regional/index.html` | 267 | source |
 | `munimg-website/vikri/privacy/index.html` | 228 | source |
 | `munimg-website/driving-school/index.html` | 224 | source |
