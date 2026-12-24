@@ -1,5 +1,13 @@
 # Vikri website
 
+## Open in browser from 24-12-2026
+
+The Open in browser link below the two downloads goes to
+https://vikri.munimg.net/. Vikri selects the phone or computer layout.
+The note explains that a browser uses a paid device slot. The ₹99 Offline
+plan cannot use this feature. The older /regional/ link uses the same page.
+Keep the browser link off the support and legal pages.
+
 ## Public page from 23-12-2026
 
 The product page at /vikri/ shows the Vikri name, both downloads, a click

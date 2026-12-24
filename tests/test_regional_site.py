@@ -92,6 +92,20 @@ class RegionalSiteTest(unittest.TestCase):
         for link in page.elements("a"):
             self.assertNotRegex(link["href"], r"(?i)\.(apk|aab|msi|exe)(?:\?|$)|play\.google\.com")
 
+    def test_browser_uses_one_address_and_explains_the_device_slot(self):
+        page = Page(PAGES[0])
+        links = [a for a in page.elements("a")
+                 if urlsplit(a["href"]).hostname == "vikri.munimg.net"]
+        self.assertEqual(len(links), 1)
+        self.assertEqual(links[0]["href"], "https://vikri.munimg.net/")
+        self.assertEqual(links[0]["aria-describedby"], "browser-note")
+        self.assertIn("Open in browser", " ".join(page.text))
+        self.assertRegex(PAGES[0].read_text(encoding="utf-8"),
+                         r'id="browser-note">Uses one paid device slot\. Excludes ₹99 Offline\.</p>')
+        for path in PAGES[1:]:
+            self.assertFalse(any(urlsplit(a["href"]).hostname == "vikri.munimg.net"
+                                 for a in Page(path).elements("a")))
+
     def test_plans_keep_the_five_public_prices(self):
         text = " ".join(Page(PAGES[0]).text)
         for price in ("₹99 ", "₹999", "₹1,999", "₹2,999", "₹3,999"):
