@@ -18,8 +18,8 @@ ADDRESSES = ("/", "/erp/", "/danta/", "/seva-diary/", "/ud/")
 PRODUCT_LINKS = ["/danta/", "/vikri/", "/erp/", "/seva-diary/", "/ud/"]
 PHONE = "+919225252566"
 DOWNLOADS = {
-    "https://github.com/MunimG-Suite/MunimG-Releases/releases/download/v1.5.0/MunimG.ERP-1.5.0.msi",
-    "https://github.com/MunimG-Suite/MunimG-Releases/releases/download/android-direct-v1.0.0-build1/MunimG-ERP-1.0.0-build1-arm64-v8a.apk",
+    "https://github.com/MunimG-Suite/MunimG-Releases/releases/download/v1.5.1/MunimG.ERP-1.5.1.msi",
+    "https://github.com/MunimG-Suite/MunimG-Releases/releases/download/android-direct-v1.0.1-build2/MunimG-ERP-1.0.1-build2-arm64-v8a.apk",
 }
 INSTALLER = r"(?i)\.(apk|aab|msi|exe)(?:\?|$)|play\.google\.com"
 # The only other websites a page may load from: Google Fonts.
@@ -189,10 +189,10 @@ class SolutionsSiteTest(unittest.TestCase):
     def test_erp_downloads_and_coming_soon_pages(self):
         erp_links = Page(ERP).links()
         text = " ".join(Page(ERP).text)
-        self.assertIn("Version 1.5.0", text)
+        self.assertIn("Version 1.5.1", text)
         self.assertIn("Download for Windows", text)
         self.assertIn("Download for Android", text)
-        self.assertIn("Version 1.0.0 \u00b7 Build 1 \u00b7 ARM64", text)
+        self.assertIn("Version 1.0.1 \u00b7 Build 2 \u00b7 ARM64", text)
         self.assertIn("On an Android phone", text)
         self.assertIn("64-bit Android (ARM64)", text)
         self.assertEqual(len([url for url in erp_links if url.endswith(".apk")]), 1)
