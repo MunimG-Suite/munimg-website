@@ -15,3 +15,7 @@
 - Record both scores and their product: frequency x severity.
 - If the product is below 5, file the bug as an issue and leave the code
   unchanged.
+
+## App UI design and review
+
+- Automatically use $app-ui-ux whenever designing, building, modifying, debugging or reviewing app UI. Read ~/.codex/skills/app-ui-ux/SKILL.md directly if the skill is missing from the catalog. Apply the relevant platform and workflow guidance, preserve the app design system and review changed screens for accessibility, responsive layout and interaction states.
