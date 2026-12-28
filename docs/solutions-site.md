@@ -171,13 +171,13 @@ strong it looks.
 The home page lists Windows and Android for ERP. The ERP page offers both
 downloads from MunimG-Suite/MunimG-Releases on GitHub.
 
-- Windows 1.5.0 uses `MunimG.ERP-1.5.0.msi` from `v1.5.0`.
-- Android 1.0.0 build 1 uses `MunimG-ERP-1.0.0-build1-arm64-v8a.apk` from
-  `android-direct-v1.0.0-build1`. This APK requires a 64-bit Android system on an ARM64 device.
+- Windows 1.5.2 uses `MunimG.ERP-1.5.2.msi` from `v1.5.2`.
+- Android 1.0.2 build 3 uses `MunimG-ERP-1.0.2-build3-arm64-v8a.apk` from
+  `android-direct-v1.0.2-build3`. This APK requires a 64-bit Android system on an ARM64 device.
   It verifies signed update notices.
   The earlier Android downloads were withdrawn on 15 December 2026.
 
-When a new release is approved, check its GitHub download against the signed
+When a new release is approved, check its GitHub download against the verified
 installer, then update `erp/index.html` and `tests/test_solutions_site.py`.
 Keep the Android version and build number visible together.
 
